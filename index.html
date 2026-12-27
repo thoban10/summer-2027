@@ -147,6 +147,9 @@ ul.ev{margin:10px 0 0;padding-left:18px;font-size:15px;display:grid;gap:6px}
 .badge.ok{background:#1f6b33}.badge.no{background:#a22c1c}
 .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.nm{width:100%;min-height:48px;padding:0 14px;border:1px solid #d6cfcf;background:#fff;color:var(--ink);font:500 17px Inter,sans-serif;border-radius:0;-webkit-appearance:none}
+.nm:focus{border-color:var(--ac);outline:none}
+.nm.miss{border-color:#c0392b}
 .opt{min-height:44px;padding:0 12px;background:transparent;border:1px solid #d6cfcf;color:#4a4444;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:15px;font-weight:500;position:relative}
 .opt[aria-pressed=true]{border:1.5px solid var(--ac);color:var(--ac)}
 .calc .opt{border-color:#3a3434;color:var(--dk-mute);font-size:14px;min-height:42px}
@@ -242,10 +245,11 @@ footer{padding:28px 0 36px}
   <div class="wrap">
    <div class="ghost" aria-hidden="true">Vote</div>
    <h2>Rank your top 3</h2>
-   <p style="margin-top:12px;font-size:15px">Anonymous: no names are saved. 1st = 3 points, 2nd = 2, 3rd = 1. Vote again anytime and it replaces your last vote.</p>
+   <p style="margin-top:12px;font-size:15px">Add your name so we know who’s in. Only Thomas sees individual picks; the site shows totals. 1st = 3 points, 2nd = 2, 3rd = 1. Vote again anytime and it replaces your last vote.</p>
   </div>
  </div>
  <div class="wrap" style="padding-bottom:40px">
+  <div class="q"><h3>Your name</h3><input class="nm" id="vName" type="text" autocomplete="given-name" autocapitalize="words" maxlength="40" placeholder="First name"></div>
   <div class="q"><h3>1 · Your top 3 <small>tap in order</small></h3><div class="rank" id="vRank"></div><p class="small" id="vRankNote" style="margin-top:8px"></p></div>
   <div class="q"><h3>2 · Weekends that work <small>pick all</small></h3><div class="seg" id="vWin"></div></div>
   <div class="q"><h3>3 · Passport? <small>4 of 6 need one</small></h3><div class="chips" id="vPass"></div></div>
@@ -547,11 +551,14 @@ addEventListener('hashchange', fromHash);
 const VOTE_URL = 'https://script.google.com/macros/s/AKfycbw0Nv_9mwdUXtmoYmKQq7-r6gpHA-KI2tyQhzW3XQEzvcQPff6CBYNkjQJ3Qku_ZTrw/exec';
 const O = {places:['Las Vegas','Puerto Rico','Costa Rica','Guatemala','Montreal','South Florida'],windows:['Jun 17–21','Jun 24–28'],passport:['Have one','Will get one','No passport'],budget:['Under $1,200','$1,200–1,400','$1,400–1,500','Can go over $1,500']};
 const colorOf = n => (P.find(p=>p.name===n)||{}).c || '#888';
-const V = {rank:[],windows:[],passport:'',budget:''};
+const V = {name:'',rank:[],windows:[],passport:'',budget:''};
 let store; try { store = window.localStorage; } catch(e) {}
 try { const saved = JSON.parse(store?.getItem('summer27-ballot')||'{}'); for (const k in V) if (k in saved) V[k] = saved[k]; } catch(e) {}
 V.rank = (Array.isArray(V.rank)?V.rank:[]).filter(x=>O.places.includes(x)).slice(0,3);
 V.windows = (Array.isArray(V.windows)?V.windows:[]).filter(x=>O.windows.includes(x));
+V.name = typeof V.name==='string' ? V.name.slice(0,40) : '';
+$('vName').value = V.name;
+$('vName').addEventListener('input', e => { V.name = e.target.value.slice(0,40); e.target.classList.remove('miss'); save(); });
 let voter = '';
 try { voter = store?.getItem('summer27-voter') || ''; } catch(e) {}
 if (!voter) { voter = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)); try { store?.setItem('summer27-voter', voter); } catch(e) {} }
@@ -577,7 +584,8 @@ drawVote();
 
 function drawResults(t){
  const n = Number(t.voters)||0;
- $('resSub').innerHTML = n ? `${n} ${n===1?'vote':'votes'} so far. <span>Points: 1st = 3, 2nd = 2, 3rd = 1.</span>` : '<span>No votes yet. Be the first.</span>';
+ const who = Array.isArray(t.names) && t.names.length ? `<br><span>Voted: ${t.names.map(x=>String(x).replace(/[<>&"]/g,'')).join(', ')}</span>` : '';
+ $('resSub').innerHTML = n ? `${n} ${n===1?'vote':'votes'} so far. <span>Points: 1st = 3, 2nd = 2, 3rd = 1.</span>${who}` : '<span>No votes yet. Be the first.</span>';
  if (!n) { $('resBody').innerHTML = ''; return; }
  const pts = O.places.map(p=>[p, Number(t.points?.[p])||0, Number(t.firsts?.[p])||0]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
  const top = Math.max(1, ...pts.map(x=>x[1]));
@@ -593,6 +601,7 @@ async function loadResults(){
 loadResults();
 
 $('sendBtn').addEventListener('click', async () => {
+ if (!V.name.trim()) { $('vName').classList.add('miss'); $('vName').focus(); $('sendNote').textContent = 'Add your name first.'; return; }
  if (!V.rank.length && !V.windows.length && !V.passport && !V.budget) { $('sendNote').textContent = 'Pick at least one answer first.'; return; }
  if (!VOTE_URL) { $('sendNote').textContent = 'Voting isn’t connected yet.'; return; }
  $('sendLabel').textContent = 'Sending…'; $('sendBtn').disabled = true;
@@ -602,7 +611,7 @@ $('sendBtn').addEventListener('click', async () => {
   if (!t.ok) throw new Error(t.error||'failed');
   drawResults(t);
   $('sendLabel').textContent = 'Vote saved · send again to update';
-  $('sendNote').textContent = 'Saved anonymously. Results are below.';
+  $('sendNote').textContent = `Saved, ${V.name.trim()}. Results are below.`;
  } catch(e) {
   $('sendLabel').textContent = 'Send my vote';
   $('sendNote').textContent = 'That didn’t go through. Check your signal and try again.';
