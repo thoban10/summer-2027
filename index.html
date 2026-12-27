@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141212">
+<title>Summer ’27: Pick the Trip</title>
+<meta name="description" content="Six places, two weekends, one vote. The summer 2027 guys’ trip shortlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--ac:#cc3828;--ac-lt:#ff6a55;--ink:#141212;--mute:#6b6363;--line:#e2dcdc;--dk-line:#2f2929;--dk-mute:#a39b9b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+h1,h2,h3,.osw{font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;line-height:1;margin:0;font-weight:600}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--ac-lt);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.dark{background:var(--ink);color:#fff}
+.sec{padding-top:40px;padding-bottom:44px}
+.h2{font-size:42px;line-height:1.02}
+.lede{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:18px;line-height:1.3;font-weight:500;margin-top:14px}
+.lede span{color:var(--mute)}
+.dark .lede span{color:#8f8888}
+.small{font-size:13px;color:var(--mute)}
+.dark .small{color:var(--dk-mute)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.meta{font-size:14px;color:var(--mute)}
+.dark .meta{color:var(--dk-mute)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{font-family:Oswald,sans-serif;font-weight:600;font-size:18px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+.btn-w{background:#fff;color:var(--ink);font-family:Oswald,sans-serif;text-transform:uppercase;font-weight:600;font-size:13px;padding:0 14px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;overflow:hidden;padding-bottom:34px}
+.ghost{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(96px,27vw,150px);line-height:.9;color:rgba(255,255,255,.14);margin-left:-4px;letter-spacing:-.01em}
+.hero h1{font-size:44px;line-height:1;margin-top:-18px}
+.hero p.sub{margin-top:14px;color:#d8d0d0;font-size:15px}
+.dots{display:flex;gap:6px;margin-top:18px}.dots i{flex:1;height:6px}
+.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.win{border:1px solid #3a3434;padding:12px}
+.win b{display:block;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:20px;font-weight:600}
+.win span{font-size:13px;color:var(--dk-mute)}
+.cta{display:flex;align-items:center;justify-content:space-between;border:1.5px solid #fff;text-decoration:none;color:#fff;font-family:Oswald,sans-serif;text-transform:uppercase;font-weight:600;font-size:15px;padding-left:16px;min-height:48px;margin-top:18px}
+.cta i{width:48px;height:48px;background:#fff;display:flex;align-items:center;justify-content:center}
+
+/* compare cards */
+.cards{display:grid;gap:12px;margin-top:24px}
+.card{display:grid;grid-template-columns:8px minmax(0,1fr);border:1px solid var(--line);text-decoration:none;color:var(--ink);background:#fff;text-align:left;padding:0;width:100%}
+.card>i{background:var(--c)}
+.card>div{padding:14px 14px 14px 14px;display:grid;gap:8px}
+.card h3{font-size:24px}
+.card .tot{font-family:Oswald,sans-serif;font-size:24px;font-weight:600;white-space:nowrap}
+.card .tot small{font-size:12px;color:var(--mute);font-weight:500}
+.card p{font-size:14px;color:#4a4444}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:12px;font-weight:500;padding:3px 8px;background:#f2eeee;color:#4a4444}
+.pill.ok{background:#e5f3e8;color:#1f6b33}
+.pill.warn{background:#fbeae6;color:#a22c1c}
+.more{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:13px;font-weight:600;color:var(--c)}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;margin-top:22px;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--dk-line);vertical-align:top}
+.tbl th{font-family:Oswald,sans-serif;text-transform:uppercase;font-weight:500;font-size:12px;color:var(--dk-mute)}
+.tbl td:not(:first-child),.tbl th:not(:first-child){text-align:right;white-space:nowrap}
+.tbl td b{font-family:Oswald,sans-serif;font-weight:500;font-size:16px;text-transform:uppercase}
+.over{color:#ff8d7d}
+.dot{display:inline-block;width:9px;height:9px;margin-right:7px;vertical-align:1px}
+
+/* place picker */
+.strip{position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:15;background:#fff;border-bottom:1px solid var(--line)}
+.strip .wrap{position:relative;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+.strip .wrap::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:40px;padding:0 12px;border:1px solid #d6cfcf;background:#fff;color:#4a4444;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:14px;font-weight:500;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--c);border-color:var(--c);color:#fff}
+
+/* place panel */
+.phero{background:var(--c);color:#fff;overflow:hidden;padding-bottom:26px}
+.phero .ghost{color:rgba(255,255,255,.2);font-size:clamp(76px,22vw,124px);white-space:nowrap}
+.phero h2{font-size:40px;line-height:1;margin-top:-8px}
+.phero p{margin-top:12px;font-size:16px;line-height:1.45}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+.fact{background:rgba(0,0,0,.18);padding:10px}
+.fact span{display:block;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:11px;letter-spacing:.04em;opacity:.8}
+.fact b{font-family:Oswald,sans-serif;font-size:21px;font-weight:600;text-transform:uppercase;line-height:1.1}
+.sub-h{font-size:30px;margin-bottom:6px}
+.blk{padding-top:32px;padding-bottom:6px}
+.fl{border-top:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fl b{display:block;font-weight:600;font-size:15px}
+.fl .osw{font-size:18px;white-space:nowrap;flex:none}
+.note{font-size:14px;color:#4a4444;margin-top:12px;border-left:3px solid var(--c);padding-left:12px}
+.stay{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:4px}
+.stay h3{font-size:20px}
+.stay .osw{font-size:20px;white-space:nowrap}
+.stay .osw small{font-size:12px;color:var(--mute);font-weight:500}
+.rec{font-style:normal;font-family:Oswald,sans-serif;font-size:11px;color:#fff;background:var(--c);padding:2px 6px;margin-left:6px;vertical-align:3px;text-transform:uppercase}
+.adv{border-top:1px solid var(--line);padding:13px 0;display:grid;gap:3px}
+.adv .row b{font-weight:600;font-size:16px}
+.adv .osw{font-size:17px;white-space:nowrap}
+.adv .v{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:12px;font-weight:600;color:var(--mute)}
+.adv .v.must{color:var(--c)}
+.adv p{font-size:14px;color:#4a4444}
+ul.ev{margin:10px 0 0;padding-left:18px;font-size:15px;display:grid;gap:6px}
+.wcmp{display:grid;gap:10px;margin-top:14px}
+.wbox{border:1px solid var(--line);padding:14px;display:grid;gap:6px}
+.wbox.best{border:1.5px solid var(--c)}
+.wbox h3{font-size:19px}
+.wbox p{font-size:14px;color:#4a4444}
+.tagb{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:12px;font-weight:600;color:var(--c)}
+.flags{display:grid;gap:8px;margin-top:12px}
+.flag{display:flex;gap:10px;font-size:14px;align-items:flex-start}
+.flag i{flex:none;width:20px;height:20px;background:#fbeae6;color:#a22c1c;font-style:normal;font-family:Oswald,sans-serif;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:1px}
+
+/* calculator */
+.calc{margin-top:16px;background:var(--ink);color:#fff;padding:18px;display:grid;gap:16px}
+.lbl{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:12px;color:var(--dk-mute);margin-bottom:8px}
+.total{font-family:Oswald,sans-serif;font-size:50px;font-weight:600;line-height:1.05}
+.badge{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:12px;font-weight:600;padding:6px 10px;align-self:flex-start;white-space:nowrap}
+.badge.ok{background:#1f6b33}.badge.no{background:#a22c1c}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:0 12px;background:transparent;border:1px solid #d6cfcf;color:#4a4444;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:15px;font-weight:500;position:relative}
+.opt[aria-pressed=true]{border:1.5px solid var(--ac);color:var(--ac)}
+.calc .opt{border-color:#3a3434;color:var(--dk-mute);font-size:14px;min-height:42px}
+.calc .opt[aria-pressed=true]{border-color:#fff;color:#fff}
+.lines{display:grid;gap:11px;border-top:1px solid var(--dk-line);padding-top:16px}
+.line{display:grid;grid-template-columns:100px minmax(0,1fr) 58px;gap:10px;align-items:center;font-size:13px;color:#d8d0d0}
+.line .t{height:4px;background:var(--dk-line)}.line .t i{display:block;height:4px;background:var(--ac-lt);transition:width .25s}
+@media (prefers-reduced-motion:reduce){.line .t i{transition:none}}
+.line b{font-family:Oswald,sans-serif;font-size:15px;font-weight:500;color:#fff;text-align:right}
+.cap{position:relative;height:8px;background:var(--dk-line)}
+.cap i{position:absolute;left:0;top:0;bottom:0;background:var(--ac-lt)}
+.cap u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff}
+
+/* vote */
+.vhero{background:var(--ac);color:#fff;overflow:hidden;padding-bottom:30px}
+.vhero .ghost{color:rgba(255,255,255,.26)}
+.vhero h2{font-size:40px;margin-top:-10px}
+.q{margin-top:28px}
+.q h3{font-size:20px;margin-bottom:10px}
+.q h3 small{font-size:15px;color:var(--mute);font-weight:500}
+.rank{display:grid;gap:8px}
+.rk{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 12px 0 0;border:1px solid #d6cfcf;background:#fff;text-align:left;color:var(--ink)}
+.rk>i{width:6px;align-self:stretch;background:var(--c)}
+.rk span{flex:1;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:17px;font-weight:500}
+.rk em{font-style:normal;width:30px;height:30px;border:1px solid #d6cfcf;display:flex;align-items:center;justify-content:center;font-family:Oswald,sans-serif;font-weight:600;font-size:15px;color:transparent}
+.rk[aria-pressed=true]{border:1.5px solid var(--ink)}
+.rk[aria-pressed=true] em{background:var(--ink);border-color:var(--ink);color:#fff}
+.send{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 0 0 16px;width:100%;margin-top:28px;background:var(--ink);color:#fff;border:0;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:16px;font-weight:600}
+.send i{width:52px;height:52px;background:var(--ac);display:flex;align-items:center;justify-content:center}
+.send:disabled{opacity:.6}
+.rg{margin-top:26px}.rg h3{font-size:18px;margin-bottom:10px}
+.rl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin-bottom:11px;font-size:14px;color:#d8d0d0}
+.rl .t{grid-column:1/-1;height:6px;background:var(--dk-line)}.rl .t i{display:block;height:6px;background:var(--ac-lt)}
+.rl b{font-family:Oswald,sans-serif;font-weight:500;color:#fff;text-align:right;font-size:15px}
+
+/* tab bar */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(20,18,18,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding-bottom:env(safe-area-inset-bottom)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:62px}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#a39b9b;text-decoration:none;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:12px;letter-spacing:.04em}
+.tabs a.on{color:#fff}
+.tabs a.on svg{stroke:var(--ac-lt)}
+footer{padding:28px 0 36px}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#compare">Summer ’27</a>
+  <a class="btn-w" href="#vote">Vote</a>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="compare">
+ <div class="wrap">
+  <div class="ghost" aria-hidden="true">Pick</div>
+  <h1>Six places.<br>Two weekends.<br>One vote.</h1>
+  <p class="sub">11 guys, 4 nights, adventure over clubbing. Every option comes in under <b style="color:#fff">$1,500 all-in</b>, flights included, at the Budget tier.</p>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <div class="wins">
+   <div class="win"><b>Jun 17–21</b><span>Thu night → Mon night · Juneteenth weekend (observed Fri), Father’s Day Sun</span></div>
+   <div class="win"><b>Jun 24–28</b><span>Thu night → Mon night · no holidays, best for 5 of 6 places</span></div>
+  </div>
+  <p class="small" style="margin-top:10px">Fly out Thursday after work, home Monday evening: 2 PTO days (1 if your job observes Juneteenth).</p>
+  <a class="cta" href="#vote">Rank your top 3<i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141212" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <h2 class="h2">The shortlist</h2>
+  <p class="lede">Cheapest first. <span>Tap one for flights, where we’d stay, and what we’d do.</span></p>
+  <div class="cards" id="cards"></div>
+ </div>
+</section>
+
+<section class="dark sec">
+ <div class="wrap">
+  <h2 style="font-size:36px;line-height:1.02"><span style="color:#8f8888">Side by side,</span><br>per person, all-in</h2>
+  <table class="tbl" id="cmpTbl"></table>
+  <p class="small" style="margin-top:14px">Budget = cheapest good version (shared rooms or a house, 2–4 paid adventures). Mid = nicer lodging and more activities. Flights are the group average; your city changes it, so use the calculator in each tab. All 2027 prices are estimates from 2025–26 data.</p>
+ </div>
+</section>
+
+<section id="places">
+ <nav class="strip" aria-label="Destinations"><div class="wrap" role="tablist" id="strip"></div></nav>
+ <div id="panel"></div>
+</section>
+
+<section id="vote">
+ <div class="vhero">
+  <div class="wrap">
+   <div class="ghost" aria-hidden="true">Vote</div>
+   <h2>Rank your top 3</h2>
+   <p style="margin-top:12px;font-size:15px">Anonymous: no names are saved. 1st = 3 points, 2nd = 2, 3rd = 1. Vote again anytime and it replaces your last vote.</p>
+  </div>
+ </div>
+ <div class="wrap" style="padding-bottom:40px">
+  <div class="q"><h3>1 · Your top 3 <small>tap in order</small></h3><div class="rank" id="vRank"></div><p class="small" id="vRankNote" style="margin-top:8px"></p></div>
+  <div class="q"><h3>2 · Weekends that work <small>pick all</small></h3><div class="seg" id="vWin"></div></div>
+  <div class="q"><h3>3 · Passport? <small>4 of 6 need one</small></h3><div class="chips" id="vPass"></div></div>
+  <div class="q"><h3>4 · Your max all-in <small>flight included</small></h3><div class="seg" id="vBud"></div></div>
+  <button class="send" type="button" id="sendBtn"><span id="sendLabel">Send my vote</span><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button>
+  <p class="small" id="sendNote" role="status" style="margin-top:10px"></p>
+ </div>
+ <div class="dark sec" id="results">
+  <div class="wrap">
+   <h2 style="font-size:36px;line-height:1.02"><span style="color:#8f8888">Where the group</span><br>is leaning</h2>
+   <p class="lede" id="resSub"><span>Loading votes…</span></p>
+   <div id="resBody"></div>
+  </div>
+ </div>
+</section>
+
+<footer class="dark"><div class="wrap">
+ <p class="small">Researched Dec 2026. Every 2027 price is an estimate built from 2025–26 fares, listings and operator rates; recheck before booking (flights and houses Feb–Mar 2027). Safety ratings are from the US State Department as of late 2026.</p>
+</div></footer>
+</main>
+
+<nav class="tabs" aria-label="Sections">
+ <div class="wrap">
+  <a href="#compare" data-t="compare"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Compare</a>
+  <a href="#places" data-t="places"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Places</a>
+  <a href="#vote" data-t="vote"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>Vote</a>
+ </div>
+</nav>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+const CAP = 1500;
+
+/* who flies from where (order matters: matches each place's flights array) */
+const ORIG = [
+ ['DC','Thomas'],['NYC','Akasha & Brian'],['Boston','Jacob'],['Philly','Danny'],
+ ['Newark','Jerry, Mark & Matt'],['Tampa','Lucas'],['Nashville','Aidan'],['Phoenix','David']
+];
+const WEIGHT = [1,2,1,1,3,1,1,1];
+const LINES = ['Flight','Lodging','Getting around','Adventures','Food & drink','Tips & misc'];
+
+/* flights: [how, range, midpoint] in ORIG order. cost: [flight, lodging, transport, activities, food, misc] */
+const P = [
+{id:'florida',name:'South Florida',short:'Florida',c:'#c25a14',
+ tag:'Reef snorkeling, offshore mahi fishing and a sandbar day, from a dock-and-pool house in Key Largo.',
+ base:'Key Largo house',entry:'Domestic · REAL ID',best:'Jun 24–28',
+ why:'Cheapest flights on the list and the best water adventures. Everyone has a nonstop to Miami; Lucas can drive.',
+ flights:[['Nonstop · AA DCA, United IAD, Southwest BWI','$200–260',230],['Nonstop · lots of airlines, JFK or LGA','$170–240',205],['Nonstop · JetBlue, AA, Delta','$200–270',235],['Nonstop · American, Frontier','$180–250',215],['Nonstop · United, JetBlue, AA','$170–240',205],['Drive 4.5 hrs (or a 1-hr flight)','~$100',100],['Nonstop · AA, Southwest','$230–300',265],['Nonstop · AA, Southwest','$350–450',400]],
+ flightNote:'Thursday 5–9 pm departures land 8–11:30 pm. Fly into Miami, not Fort Lauderdale: Key Largo is 75 min away. Monday: airboat on the way back, then a 5–8 pm flight.',
+ stay:[['Key Largo pool + dock house','440–575','Permitted 5 BR with a pool, dock and kayaks. A few guys on sofa beds or bunks.',1],['Fort Lauderdale 6 BR pool house','500–680','Closer to bars and the Haulover sandbar, but the reefs are 2 hrs away.'],['Hotel rooms','365–855','6 rooms. You lose the dock, pool and kitchen.']],
+ stayNote:'Keys law: a 4-night stay is only legal at a permitted home. Book a listing that shows its license number.',
+ adv:[['Islamorada offshore fishing','$150–340','Peak mahi season in the “Sportfishing Capital of the World.” 2 boats of 6; Lazy Days cooks your catch.','Must-do'],['Pennekamp reef snorkel','$45–120','Christ of the Abyss statue and Key Largo Dry Rocks. 84°F water, no wetsuit.','Must-do'],['Captained sandbar pontoon','$40–80','Islamorada Sandbar for an afternoon.','Recommended'],['Everglades airboat','$30–50','Monday on the way to the airport.','Recommended'],['Mangrove kayak / paddleboard','$0–75','Free if the house has kayaks; many dock homes do.','Recommended'],['Reef scuba, Spiegel Grove wreck','$120–160','Certified divers only.','Optional'],['Jet skis, parasail or flyboard','$75–175','Guided backcountry jet ski tours are the fun version.','Optional']],
+ ev:['Group dinner: Lazy Days, Islamorada (hook & cook your catch)','Lorelei sunset bar with live music','Hand-feed the tarpon at Robbie’s','Cuban lunch at Versailles on the way to MIA'],
+ w1:'Juneteenth and Father’s Day weekend: charters and houses book up faster, fares 5–15% higher.',
+ w2:'No holidays, mahi still peaking. Normal summer weekend.',
+ weather:'88–90°F and humid. Afternoon thunderstorms most days, so boats go out before 1 pm. 84°F water. Early hurricane season, low risk.',
+ flags:['Strict Keys rental rules: permitted homes only','Afternoon lightning can cut boat days short','Need 2 minivans; Uber is sparse in the Keys'],
+ b:[225,440,95,300,200,60],m:[260,560,120,580,300,90],
+ costNote:'Trimmed Mid (half-day fishing, shared snorkel, cheaper house) ≈ $1,470.'},
+
+{id:'montreal',name:'Montreal',short:'Montreal',c:'#1d4f91',
+ tag:'Whitewater on the St. Lawrence, ziplines and luge at Mont-Tremblant, and the Jazz Fest every night.',
+ base:'Plateau or Old Montreal',entry:'Passport · DUI check',best:'Jun 24–28',
+ why:'Short, cheap flights (or a 6-hr drive for the NJ/NYC crew) and Quebec’s holiday plus Jazz Fest opening weekend in window 2.',
+ flights:[['Nonstop · Air Canada (DCA, IAD), Porter','$300–380',340],['Nonstop · Air Canada, Delta, AA · or drive','$230–320',275],['Nonstop · Air Canada, Delta, Porter','$220–300',260],['Nonstop · American, Air Canada','$280–380',330],['Nonstop · Air Canada, United · or drive','$260–350',305],['1 stop most days','$380–500',440],['Nonstop · Air Canada, about daily','$350–450',400],['1 stop likely','$420–550',485]],
+ flightNote:'Lots of 5–9 pm flights both ways from DC, NYC, Boston, Philly and Newark. Driving: the NJ/NYC five in one car is about $55–60 each for gas, tolls and parking, about $200–250 less than flying, and the car covers the Tremblant day.',
+ stay:[['Hotel block, 4 rooms','320–360','3 to a room: Hôtel 10, Holiday Inn Centre-Ville or the Quartier Latin.',1],['Licensed home rental','300–440','5–6 BR in the Plateau, Mile End or Old Montreal. Must show a CITQ number.'],['Design hotel, 6 rooms','450–550','Alt Griffintown or Monville, 2 to a room.']],
+ stayNote:'Jazz Fest week runs 20–50% higher. Book by March.',
+ adv:[['Lachine Rapids jet boat','~$65','30 minutes of getting soaked in the rapids. All 11 fit on one boat.','Must-do'],['Tremblant Ziptrek, 5 lines','$115–120','Longest zipline in Quebec, 1.5 hrs north. 2 departures.','Must-do'],['Tremblant luge + gondola','$25–50','Race each other down the mountain.','Must-do'],['Surf the Habitat 67 river wave','$55–75','A lesson on a standing wave downtown. Hard, so a few brave ones.','Recommended'],['Electric boat, Old Port','$30–35','2 boats for 2 hrs, bring your own drinks.','Recommended'],['BIXI bikes + Mont Royal','$10–15','Lachine Canal ride, finish at the lookout.','Recommended'],['Lachine Rapids rafting','~$45','Cheaper alternative to the jet boat.','Optional'],['Via ferrata, Mont-Tremblant','$70–100','Cliff climbing on cables. Swap for the zipline.','Optional']],
+ ev:['Group dinner: Au Pied de Cochon (or Time Out Market, no reservation)','Free Jazz Fest stages from Jun 25, until about 11 pm','Bars on Saint-Laurent and Crescent open till 3 am','Schwartz’s, St-Viateur bagels, 24-hr poutine at La Banquise'],
+ w1:'Cheaper and calmer. Last days of Francos (free French-music shows). Father’s Day Sun Jun 20.',
+ w2:'Fête nationale Thu Jun 24 (Quebec holiday; liquor stores closed) and Jazz Fest opening weekend: festival energy every night. Hotels +20–50%.',
+ weather:'75–79°F days, 57–61°F nights, sunset about 8:45 pm. Chance of thunderstorms. River water about 65°F; wetsuits provided.',
+ flags:['A DUI or criminal record can get someone refused entry to Canada','Passport book or NEXUS needed to fly','No ocean, snorkeling or fishing charters','Legal rentals for 11 are scarce'],
+ b:[340,340,60,150,260,50],m:[380,500,90,320,360,75],
+ costNote:'Budget leaves room to add the zipline (+$120). Drivers from NJ/NYC save about $250.'},
+
+{id:'guatemala',name:'Guatemala',short:'Guatemala',c:'#a8431f',
+ tag:'Camp on a 13,000-ft volcano watching its neighbor erupt, then zipline and cliff-jump on Lake Atitlán.',
+ base:'Antigua + Lake Atitlán',entry:'Passport · no visa',best:'Jun 17–21',
+ why:'The biggest bucket-list adventure on the list and the cheapest on the ground. The only place where Mid also fits under $1,500.',
+ flights:[['Nonstop · Avianca red-eye from IAD','~$500',500],['Nonstop · Avianca red-eye from JFK','~$500',500],['1 stop via Miami or Houston','~$550',550],['1 stop via Miami or Houston','~$550',550],['Nonstop · United, lands 10:48 pm','~$500',500],['1 stop via Miami','~$450',450],['1 stop via Houston','~$500',500],['1 stop via Houston or Dallas','~$550',550]],
+ flightNote:'Newark’s evening nonstop lands 10:48 pm Thursday. The 2 am Avianca red-eyes from JFK and IAD land 6 am Friday. Connecting guys need to leave mid-afternoon Thursday. Monday: leave Antigua by 9:30 am for a 1–3 pm flight.',
+ stay:[['Antigua hotels + lake hotel','~165','Only 3 paid nights: Friday is the volcano cabin, included in the tour.',1],['Antigua pool villa + lakefront hotel','~236','Villa sleeping 12 for 2 nights, plus Hotel Atitlán in Panajachel.'],['Villa all 4 nights','~290','Lake as a day trip; you pay for the empty villa on volcano night.']],
+ stayNote:'Plan: Thu Antigua → Fri volcano → Sat lake → Sun Antigua (near the airport).',
+ adv:[['Acatenango overnight hike','$90–160','About 6 hrs up to a cabin at 12,000 ft, then watch Fuego erupt all night. Meals, cabin and gear included.','Must-do'],['Atitlán Nature Reserve zipline','$50–68','Lines over the jungle and lake, plus suspension bridges.','Must-do'],['Cliff jump at San Marcos','~$3','10 m platform into the lake. Go before the afternoon wind.','Recommended'],['Private boat around the lake','~$12','One lancha for all 11, village to village, plus kayaks.','Recommended'],['ATVs around Antigua','$50–68','Sunset tours through coffee country.','Recommended'],['Pacaya volcano day hike','$20–60','Roast marshmallows on lava rock. The backup if Acatenango is rained out.','Backup'],['Mountain biking or a coffee farm','$25–100','Easy recovery day after the volcano.','Optional']],
+ ev:['Group dinner: Antigua Brewing Company rooftop, volcano views','Café Sky rooftop for sunset beers','Rincón Típico: grilled meats at communal tables','San Pedro La Laguna lakeside bars'],
+ w1:'Normal weekend with low crowds. Guatemalan Father’s Day is Thu Jun 17, so restaurants are busy that night.',
+ w2:'Army Day will likely move to Mon Jun 28, making a 3-day local weekend with crowds in Antigua, at the lake and on the volcano (not yet confirmed).',
+ weather:'Rainy season: about 78°F days, sunny mornings, afternoon downpours. The volcano camp drops to 32–40°F at night. Seeing Fuego is about a coin flip.',
+ flags:['State Dept Level 3, “Reconsider Travel”; Antigua and Atitlán are cleared for US staff','Clouds hide Fuego about half the time in June','Private vans only, no driving after dark','Monday is mostly a travel day'],
+ b:[510,165,80,200,160,50],m:[510,236,100,290,250,90],
+ costNote:'Flights are the swing: Phoenix, Boston and Philly at $600+ would push Mid over.'},
+
+{id:'costa-rica',name:'Costa Rica',short:'Costa Rica',c:'#2f7d32',
+ tag:'Volcano ziplines, hot springs, a fishing boat and a snorkel catamaran, all from one pool villa.',
+ base:'Playas del Coco villa',entry:'Passport (6 months valid)',best:'Jun 24–28',
+ why:'The most adventure packed into one region, and June is green season, so villas and tours are cheaper.',
+ flights:[['1 stop (IAD nonstop, if it runs)','$450–600',525],['1 stop, or the Newark nonstop','$420–550',485],['1 stop','$450–600',525],['1 stop via Charlotte or Miami','$450–600',525],['Nonstop · United, about 5.5 hrs','$400–550',475],['1 stop via Miami or Atlanta','$400–550',475],['1 stop (nonstop is Saturdays only)','$450–600',525],['1 stop','$550–750',650]],
+ flightNote:'Nothing lands in Liberia on Thursday night. The plan: fly to Miami, Houston, Charlotte or Atlanta Thursday evening, sleep at an airport hotel (about $35 each, included below), and land in Liberia around noon Friday. Or take a Friday-morning nonstop and use a 3rd PTO day. Monday noon–3 pm flights land home by 11 pm.',
+ stay:[['Coco pool house','255–300','5–6 BR pool house in Coco or Playa Hermosa, or two houses side by side.',1],['6 BR villa','365–435','Sleeps 12, private pool, in Coco, Hermosa, Ocotal or Tamarindo.'],['Hotel rooms','300–370','6 rooms with no group hangout space.']],
+ stayNote:'Base in Guanacaste, not Arenal: Arenal is a 3–4 hr drive and has no ocean.',
+ adv:[['Rincón de la Vieja adventure day','$115–160','Hacienda Guachipelín: zipline, river tubing, waterfall, hot springs and mud bath, with lunch.','Must-do'],['Snorkel / sunset catamaran','$80–210','Private boat for 11 with an open bar.','Must-do'],['Half-day fishing','$70–90','From Coco, 2 boats.','Recommended'],['Río Tenorio rafting, class III–IV','$110–225','Rainy season means good water. 2 rafts.','Recommended'],['ATV / buggy tour','$80–105','Ride double to cut the cost.','Optional'],['Diamante ocean-view zipline','$100–145','A repeat if you do Guachipelín.','Optional'],['Surf lesson, Tamarindo','$50–56','4 instructors for 11.','Optional']],
+ ev:['Group dinner: Ostra or Chao Pescao at Marina Papagayo','Private chef night at the villa, cooking your catch (about $40–60 each)','Coco beach bars','Saturday in Tamarindo for more nightlife (1 hr each way)'],
+ w1:'Juneteenth saves a PTO day for some, but Father’s Day is Sun Jun 20 and fares are higher.',
+ w2:'No holidays, and the late-June “veranillo” dry spell slightly improves the weather odds.',
+ weather:'Green season: about 88°F, sunny mornings, afternoon storms. 83°F ocean. Book tours for mornings.',
+ flags:['No Thursday-night arrival: airport-hotel overnight or a 3rd PTO day','Only Newark has a confirmed nonstop','Passport must be valid 6 months past arrival','State Dept Level 2: car break-ins, rip currents'],
+ b:[510,280,80,270,200,50],m:[510,400,130,420,300,80],
+ costNote:'Includes the Thursday airport-hotel night. David from Phoenix lands near $1,500.'},
+
+{id:'vegas',name:'Las Vegas',short:'Vegas',c:'#cc3828',
+ tag:'Kayak a cold green canyon below Hoover Dam, rip ATVs at sunrise, then pools and the Strip when it hits 105°.',
+ base:'LINQ / Flamingo',entry:'Domestic · REAL ID',best:'Jun 24–28',
+ why:'Nonstops for everyone and late-June hotels at about half of Memorial Day prices. Adventures happen at dawn; nights are classic Vegas.',
+ flights:[['Nonstop · Southwest BWI/DCA, United IAD','$300–450',375],['Nonstop from JFK · JetBlue, Delta, AA','$300–480',390],['Nonstop · JetBlue, Delta, Southwest','$320–480',400],['Nonstop · American, Frontier','$300–450',375],['Nonstop · United, JetBlue','$300–480',390],['Nonstop · Southwest, about 1 a day','$280–420',350],['Nonstop · Southwest, Frontier','$250–400',325],['Nonstop, 1h10 · or drive 5 hrs','$90–200',145]],
+ flightNote:'Thursday 5–8 pm ET departures land 7:30–10:30 pm PT. Fly home Monday midday: anything later is a red-eye into Tuesday.',
+ stay:[['The LINQ or Flamingo','~296','3 rooms (4+4+3), center Strip. Late-June rates are about half of Memorial Day.',1],['Elara 2 BR + Planet Hollywood room','290–330','8 in a suite with a living room and kitchen, 3 next door.'],['Caesars Palace','~415','3 rooms. The Mid-tier pick.']],
+ stayNote:'One house for all 11 isn’t legal in Clark County (10 guests max).',
+ adv:[['Emerald Cave kayak','$110–170','Black Canyon below Hoover Dam: 54°F river, swim stops. First launch of the day.','Must-do'],['Nellis Dunes ATV / RZR','$95–150','6 am sunrise run, 15 minutes from the Strip.','Must-do'],['Lake Mead pontoon + jet skis','$80–100','2 pontoons for 11, out at 8 am, off by 1 pm.','Recommended'],['Machine-gun range','$100–245','Indoors with A/C: the afternoon slot.','Recommended'],['Fly LINQ or SlotZilla zipline','$42–75','After dark over the Strip or Fremont Street.','Recommended'],['Hoover Dam raft float','$62–140','Same canyon as the kayak. Pick one.','Optional'],['Grand Canyon West helicopter','$499–649','Bucket list, but a third of the budget.','Splurge'],['Topgolf or exotic cars','$25–416','Topgolf is the cheap hangover morning.','Optional']],
+ ev:['Group dinner: Ruth’s Chris at Caesars, private room (about $160–190 each)','Fremont Street night: SlotZilla and the Circa sportsbook','Aces vs Golden State, Sun Jun 27 at 1 pm (window 2)','A show: Absinthe or Kimmel’s Comedy Club'],
+ w1:'Juneteenth (observed Fri) saves a PTO day if your job observes it. Father’s Day Sun Jun 20. Hotels +10–15%.',
+ w2:'No holiday premium and an Aces matinee Sunday. Watch for UFC Fight Week, which may land that weekend.',
+ weather:'104–106°F highs. Everything outdoors happens before 10:30 am; Valley of Fire trails are closed all summer.',
+ flags:['Heat: outdoor adventures at dawn only','No reefs or fishing charters','Van rentals need drivers 25+'],
+ b:[300,300,95,330,325,50],m:[400,415,120,660,420,75],
+ costNote:'Gambling not included. Trimmed Mid (3 headline adventures) ≈ $1,475.'},
+
+{id:'puerto-rico',name:'Puerto Rico',short:'Puerto Rico',c:'#0e7480',
+ tag:'Catamaran snorkeling, a glowing bio bay, rainforest waterfalls and the longest zipline in the Americas. No passport.',
+ base:'Río Grande / Dorado villa',entry:'US territory · no passport',best:'Jun 24–28',
+ why:'Caribbean without a passport, nonstops from nearly everyone, and the boats, bio bay and rainforest are all 15–40 min from one villa.',
+ flights:[['Nonstop · Southwest BWI, United IAD','$350–450',400],['Nonstop · JetBlue, Delta, AA, Frontier','$300–400',350],['Nonstop · JetBlue','$350–450',400],['Nonstop · American, JetBlue, Frontier','$300–400',350],['Nonstop · United, JetBlue, Frontier','$300–400',350],['Nonstop · Southwest, JetBlue, Frontier','$250–350',300],['1 stop most days','$400–550',475],['1 stop · 8–10 hrs','$550–750',650]],
+ flightNote:'Thursday 5–9 pm departures land 10 pm–1 am. Monday 3–7 pm flights land home by midnight. David should leave Phoenix Thursday afternoon.',
+ stay:[['Value villa, Dorado or Río Grande','390–435','4–5 BR pool house that sleeps 11–12. Grill, pool, cheap breakfasts.',1],['Resort villa, Río Grande or Fajardo','545–590','At Wyndham Río Mar or oceanfront Fajardo, closest to the boats.'],['Hotel rooms, Condado','620–680','6 rooms. Best nightlife, but adventures are 45–90 min away.']],
+ stayNote:'Stay on the east side: Fajardo marinas, El Yunque and the bio bay are 10–30 min away.',
+ adv:[['Icacos catamaran snorkel','$125–185','Lunch and open bar; shared catamarans fit all 11.','Must-do'],['Bio bay night kayak, Fajardo','$65–105','Paddle through glowing water in Laguna Grande.','Must-do'],['Toro Verde: The Monster zipline','$115–145','One of the longest ziplines in the world. 1.5 hrs each way; 270 lb max.','Must-do'],['Culebra catamaran upgrade','$185–255','Better reefs and Flamenco Beach. Pick this or Icacos.','Recommended'],['Deep-sea fishing, half day','$120–200','2 boats of 6 at the same time.','Recommended'],['El Yunque rainforest hike','$0–100','Self-guided waterfalls, or guided river slides. La Mina Falls is closed.','Recommended'],['Jet skis, Isla Verde','$117–170','About 6 skis; drivers 21+.','Optional']],
+ ev:['Group dinner: Tavola Condado chef’s table for 12 (or Santaella)','Luquillo Kioskos: 60+ beach food stalls','La Placita de Santurce street party (Thu–Sat)','Old San Juan: El Morro and Calle San Sebastián bars'],
+ w1:'A full moon Jun 19–20 washes out the bio bay glow. Father’s Day Sun Jun 20. Juneteenth saves a PTO day for some.',
+ w2:'Dark skies for the bio bay. The Noche de San Juan beach party is the night before we land (Jun 23).',
+ weather:'High 80s and humid, with short afternoon showers. 82°F water. Early hurricane season, low risk.',
+ flags:['Tightest budget: 2–3 paid adventures max','Weight limits on the kayaks (~220–250 lb) and the zipline','David’s flight is $550–750 with a stop'],
+ b:[395,410,110,215,250,50],m:[430,570,130,520,380,90],
+ costNote:'Budget villa + one splurge (Toro Verde or fishing) ≈ $1,560.'}
+];
+const sum = a => a.reduce((x,y)=>x+y,0);
+P.forEach(p => { p.bt = sum(p.b); p.mt = sum(p.m); });
+P.sort((a,b) => a.bt - b.bt);
+
+/* hero dots */
+$('dots').innerHTML = P.map(p=>`<i style="background:${p.c}"></i>`).join('');
+
+/* compare cards */
+$('cards').innerHTML = P.map(p => `
+ <a class="card" href="#p-${p.id}" style="--c:${p.c}"><i></i><div>
+  <div class="row"><h3>${p.name}</h3><span class="tot">${fmt(p.bt)}<small> each</small></span></div>
+  <p>${p.why}</p>
+  <div class="pills"><span class="pill">${p.adv.filter(a=>a[3]==='Must-do').map(a=>a[0]).slice(0,2).join(' · ')}</span></div>
+  <div class="pills"><span class="pill">Best: ${p.best}</span><span class="pill ${/no passport|Domestic/.test(p.entry)?'ok':''}">${p.entry}</span><span class="pill ${p.mt<=CAP?'ok':'warn'}">Mid ${fmt(p.mt)}</span></div>
+  <span class="more">See ${p.short} →</span>
+ </div></a>`).join('');
+
+/* comparison table */
+$('cmpTbl').innerHTML = `<thead><tr><th>Place</th><th>Budget</th><th>Mid</th><th>Best dates</th></tr></thead><tbody>${P.map(p=>`
+ <tr><td><b><span class="dot" style="background:${p.c}"></span>${p.short}</b></td><td>${fmt(p.bt)}</td><td class="${p.mt>CAP?'over':''}">${fmt(p.mt)}</td><td>${p.best.replace('Jun ','Jun&nbsp;')}</td></tr>`).join('')}</tbody>`;
+
+/* toggle helper */
+function toggles(el, opts, isOn, onPick){
+ el.innerHTML = opts.map((o,i)=>`<button type="button" class="opt" aria-pressed="${isOn(i)}" data-i="${i}">${o}</button>`).join('');
+ el.onclick = e => { const b = e.target.closest('button'); if(b) onPick(+b.dataset.i); };
+}
+
+/* place tabs */
+let cur = 0;
+const calc = {tier:0, from:-1};
+function drawStrip(){
+ $('strip').innerHTML = P.map((p,i)=>`<button type="button" class="tab" role="tab" aria-selected="${i===cur}" data-i="${i}" style="--c:${p.c}">${p.short}</button>`).join('');
+}
+$('strip').onclick = e => { const b = e.target.closest('button'); if (b) openPlace(+b.dataset.i, true); };
+
+function drawPanel(){
+ const p = P[cur];
+ document.documentElement.style.setProperty('--ac', p.c);
+ $('panel').style.setProperty('--c', p.c);
+ $('panel').innerHTML = `
+ <div class="phero"><div class="wrap">
+  <div class="ghost" aria-hidden="true">${p.short}</div>
+  <h2>${p.name}</h2>
+  <p>${p.tag}</p>
+  <div class="facts">
+   <div class="fact"><span>Budget, all-in</span><b>${fmt(p.bt)}</b></div>
+   <div class="fact"><span>Mid, all-in</span><b>${fmt(p.mt)}</b></div>
+   <div class="fact"><span>Better weekend</span><b>${p.best}</b></div>
+   <div class="fact"><span>Entry</span><b style="font-size:17px">${p.entry}</b></div>
+  </div>
+ </div></div>
+ <div class="wrap">
+  <div class="blk">
+   <h3 class="sub-h">Adventures</h3>
+   ${p.adv.map(a=>`<div class="adv"><div class="row"><b>${a[0]}</b><span class="osw">${a[1]}</span></div><p>${a[2]}</p><span class="v ${a[3]==='Must-do'?'must':''}">${a[3]}</span></div>`).join('')}
+   <p class="small" style="margin-top:8px">Prices per person.</p>
+  </div>
+  <div class="blk">
+   <h3 class="sub-h">Who flies from where</h3>
+   ${p.flights.map((f,i)=>`<div class="fl"><div><b>${ORIG[i][1]}</b><span class="meta">${ORIG[i][0]} · ${f[0]}</span></div><span class="osw">${f[1]}</span></div>`).join('')}
+   <p class="note">${p.flightNote}</p>
+   <p class="small" style="margin-top:8px">Round trip, economy, late June 2027 (estimated). Book Feb–Mar.</p>
+  </div>
+  <div class="blk">
+   <h3 class="sub-h">Where we’d stay</h3>
+   ${p.stay.map(s=>`<div class="stay"><div class="row"><h3>${s[0]}${s[3]?'<em class="rec">Pick</em>':''}</h3><span class="osw">${s[1][0]==='~'?'~$'+s[1].slice(1):'$'+s[1]}<small> each</small></span></div><p class="meta">${s[2]}</p></div>`).join('')}
+   <p class="note">${p.stayNote}</p>
+   <p class="small" style="margin-top:8px">4 nights, taxes and fees in, split 11 ways.</p>
+  </div>
+  <div class="blk">
+   <h3 class="sub-h">Evenings & food</h3>
+   <ul class="ev">${p.ev.map(e=>`<li>${e}</li>`).join('')}</ul>
+  </div>
+  <div class="blk">
+   <h3 class="sub-h">Which weekend</h3>
+   <div class="wcmp">
+    <div class="wbox ${p.best==='Jun 17–21'?'best':''}"><div class="row"><h3>Jun 17–21</h3>${p.best==='Jun 17–21'?'<span class="tagb">Better</span>':''}</div><p>${p.w1}</p></div>
+    <div class="wbox ${p.best==='Jun 24–28'?'best':''}"><div class="row"><h3>Jun 24–28</h3>${p.best==='Jun 24–28'?'<span class="tagb">Better</span>':''}</div><p>${p.w2}</p></div>
+   </div>
+   <p class="note">${p.weather}</p>
+  </div>
+  <div class="blk">
+   <h3 class="sub-h">Heads up</h3>
+   <div class="flags">${p.flags.map(f=>`<div class="flag"><i>!</i><span>${f}</span></div>`).join('')}</div>
+  </div>
+  <div class="blk" style="padding-bottom:44px">
+   <h3 class="sub-h">Your all-in</h3>
+   <p class="meta">Pick your city and a tier. Per person, 4 nights, flight included.</p>
+   <div class="calc">
+    <div class="row" style="align-items:flex-start">
+     <div><div class="lbl" style="margin:0">Your share</div><div class="total" id="cTotal"></div><div class="small" id="cSub"></div></div>
+     <div class="badge" id="cBadge"></div>
+    </div>
+    <div class="cap" aria-hidden="true"><i id="cBar"></i><u id="cCap"></u></div>
+    <div><div class="lbl">Flying from</div><div class="chips" id="cFrom"></div></div>
+    <div><div class="lbl">Tier</div><div class="seg" id="cTier"></div></div>
+    <div class="lines" id="cLines"></div>
+   </div>
+   <p class="small" style="margin-top:12px">${p.costNote} Estimates from 2025–26 prices.</p>
+  </div>
+ </div>`;
+ drawCalc();
+}
+
+function drawCalc(){
+ const p = P[cur];
+ toggles($('cFrom'), ['Group avg', ...ORIG.map(o=>o[0])], i=>i===calc.from+1, i=>{calc.from=i-1;drawCalc();});
+ toggles($('cTier'), ['Budget','Mid'], i=>i===calc.tier, i=>{calc.tier=i;drawCalc();});
+ const base = calc.tier ? p.m : p.b;
+ const vals = base.slice();
+ if (calc.from >= 0) vals[0] = p.flights[calc.from][2] + (calc.tier ? base[0]-p.b[0] : 0);
+ const total = sum(vals), max = Math.max(...vals);
+ $('cTotal').textContent = fmt(total);
+ $('cSub').textContent = (calc.from>=0 ? `From ${ORIG[calc.from][0]}` : 'Group-average flight') + ` · ${calc.tier?'Mid':'Budget'}`;
+ const ok = total <= CAP;
+ $('cBadge').className = 'badge ' + (ok?'ok':'no');
+ $('cBadge').textContent = ok ? `${fmt(CAP-total)} under` : `${fmt(total-CAP)} over`;
+ const scale = Math.max(total, CAP) * 1.05;
+ $('cBar').style.width = (total/scale*100) + '%';
+ $('cCap').style.left = (CAP/scale*100) + '%';
+ $('cLines').innerHTML = vals.map((v,i)=>`<div class="line"><span>${LINES[i]}</span><div class="t"><i style="width:${Math.max(2,Math.round(v/max*100))}%"></i></div><b>${fmt(v)}</b></div>`).join('');
+}
+
+function openPlace(i, scroll){
+ cur = i; drawStrip(); drawPanel();
+ history.replaceState(null, '', '#p-' + P[i].id);
+ if (scroll) $('places').scrollIntoView();
+ const s = $('strip'), t = s.children[i];
+ if (t) s.scrollLeft = t.offsetLeft - (s.clientWidth - t.offsetWidth) / 2;
+}
+function fromHash(){
+ const m = location.hash.match(/^#p-(.+)$/);
+ const i = m ? P.findIndex(p=>p.id===m[1]) : -1;
+ if (i >= 0) { openPlace(i, false); requestAnimationFrame(()=>$('places').scrollIntoView()); }
+}
+drawStrip(); drawPanel();
+fromHash();
+addEventListener('hashchange', fromHash);
+
+/* vote */
+const VOTE_URL = '';
+const O = {places:['Las Vegas','Puerto Rico','Costa Rica','Guatemala','Montreal','South Florida'],windows:['Jun 17–21','Jun 24–28'],passport:['Have one','Will get one','No passport'],budget:['Under $1,200','$1,200–1,400','$1,400–1,500','Can go over $1,500']};
+const colorOf = n => (P.find(p=>p.name===n)||{}).c || '#888';
+const V = {rank:[],windows:[],passport:'',budget:''};
+let store; try { store = window.localStorage; } catch(e) {}
+try { const saved = JSON.parse(store?.getItem('summer27-ballot')||'{}'); for (const k in V) if (k in saved) V[k] = saved[k]; } catch(e) {}
+V.rank = (Array.isArray(V.rank)?V.rank:[]).filter(x=>O.places.includes(x)).slice(0,3);
+V.windows = (Array.isArray(V.windows)?V.windows:[]).filter(x=>O.windows.includes(x));
+let voter = '';
+try { voter = store?.getItem('summer27-voter') || ''; } catch(e) {}
+if (!voter) { voter = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)); try { store?.setItem('summer27-voter', voter); } catch(e) {} }
+const save = () => { try { store?.setItem('summer27-ballot', JSON.stringify(V)); } catch(e) {} };
+const flip = (arr, x) => arr.includes(x) ? arr.filter(y=>y!==x) : [...arr, x];
+
+function drawVote(){
+ $('vRank').innerHTML = O.places.map((n,i)=>{ const r = V.rank.indexOf(n); return `<button type="button" class="rk" aria-pressed="${r>=0}" data-i="${i}" style="--c:${colorOf(n)}"><i></i><span>${n}</span><em>${r>=0?r+1:''}</em></button>`; }).join('');
+ $('vRankNote').textContent = V.rank.length===3 ? 'Got your 3. Tap one to remove it and re-pick.' : `Tap ${['your 1st pick','your 2nd pick','your 3rd pick'][V.rank.length]}.`;
+ toggles($('vWin'), O.windows, i=>V.windows.includes(O.windows[i]), i=>{V.windows=flip(V.windows,O.windows[i]);drawVote();});
+ toggles($('vPass'), O.passport, i=>V.passport===O.passport[i], i=>{V.passport=O.passport[i];drawVote();});
+ toggles($('vBud'), O.budget, i=>V.budget===O.budget[i], i=>{V.budget=O.budget[i];drawVote();});
+ save();
+}
+$('vRank').onclick = e => {
+ const b = e.target.closest('button'); if (!b) return;
+ const n = O.places[+b.dataset.i];
+ if (V.rank.includes(n)) V.rank = V.rank.filter(x=>x!==n);
+ else if (V.rank.length < 3) V.rank = [...V.rank, n];
+ drawVote();
+};
+drawVote();
+
+function drawResults(t){
+ const n = Number(t.voters)||0;
+ $('resSub').innerHTML = n ? `${n} ${n===1?'vote':'votes'} so far. <span>Points: 1st = 3, 2nd = 2, 3rd = 1.</span>` : '<span>No votes yet. Be the first.</span>';
+ if (!n) { $('resBody').innerHTML = ''; return; }
+ const pts = O.places.map(p=>[p, Number(t.points?.[p])||0, Number(t.firsts?.[p])||0]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
+ const top = Math.max(1, ...pts.map(x=>x[1]));
+ const group = (title, key) => `<div class="rg"><h3>${title}</h3>${O[key].map(o=>{ const c = Number(t[key]?.[o])||0; return `<div class="rl"><span>${o}</span><b>${c} of ${n}</b><div class="t"><i style="width:${Math.round(c/n*100)}%"></i></div></div>`; }).join('')}</div>`;
+ $('resBody').innerHTML = `<div class="rg"><h3>Ranking</h3>${pts.map(([p,v,f])=>`<div class="rl"><span><span class="dot" style="background:${colorOf(p)}"></span>${p}${f?` · ${f} first-place`:''}</span><b>${v} pts</b><div class="t"><i style="width:${Math.round(v/top*100)}%;background:${colorOf(p)}"></i></div></div>`).join('')}</div>`
+  + group('Weekends that work','windows') + group('Passport','passport') + group('Max all-in','budget');
+}
+async function loadResults(){
+ if (!VOTE_URL) { $('resSub').innerHTML = '<span>Group results go live once voting is connected.</span>'; return; }
+ try { const r = await fetch(VOTE_URL); drawResults(await r.json()); }
+ catch(e) { $('resSub').innerHTML = '<span>Couldn’t load votes right now. Try again in a minute.</span>'; }
+}
+loadResults();
+
+$('sendBtn').addEventListener('click', async () => {
+ if (!V.rank.length && !V.windows.length && !V.passport && !V.budget) { $('sendNote').textContent = 'Pick at least one answer first.'; return; }
+ if (!VOTE_URL) { $('sendNote').textContent = 'Voting isn’t connected yet.'; return; }
+ $('sendLabel').textContent = 'Sending…'; $('sendBtn').disabled = true;
+ try {
+  const r = await fetch(VOTE_URL, {method:'POST', body: JSON.stringify({voter, ...V})});
+  const t = await r.json();
+  if (!t.ok) throw new Error(t.error||'failed');
+  drawResults(t);
+  $('sendLabel').textContent = 'Vote saved · send again to update';
+  $('sendNote').textContent = 'Saved anonymously. Results are below.';
+ } catch(e) {
+  $('sendLabel').textContent = 'Send my vote';
+  $('sendNote').textContent = 'That didn’t go through. Check your signal and try again.';
+ }
+ $('sendBtn').disabled = false;
+});
+
+/* active bottom tab */
+const tabs = [...document.querySelectorAll('.tabs a')];
+const secs = ['compare','places','vote'].map(id=>$(id));
+function onScroll(){
+ let c = 'compare';
+ for (const s of secs) if (s.getBoundingClientRect().top < innerHeight*0.4) c = s.id;
+ tabs.forEach(t=>t.classList.toggle('on', t.dataset.t===c));
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+}
+</script>
+</body>
+</html>
