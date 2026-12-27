@@ -109,6 +109,25 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .adv .v{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:12px;font-weight:600;color:var(--mute)}
 .adv .v.must{color:var(--c)}
 .adv p{font-size:14px;color:#4a4444}
+.adv .row{align-items:center}
+.lk{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.lk a,.rm a{font-size:13px;font-weight:600;color:var(--c);text-decoration:none;border-bottom:1px solid currentColor;padding:6px 0 1px;white-space:nowrap}
+.rm{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-top:14px}
+.rm .lbl{margin:0;width:100%;color:var(--mute)}
+.card .cimg{display:block;width:calc(100% + 28px);max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;margin:-14px -14px 2px}
+.pfig{margin:0;position:relative;background:var(--c)}
+.pfig+.phero{padding-top:10px}
+.pfig img{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:420px;object-fit:cover}
+.pfig figcaption{position:absolute;right:0;bottom:0;background:rgba(0,0,0,.45);padding:3px 8px;max-width:100%}
+.pfig figcaption a{color:rgba(255,255,255,.85);font-size:11px;text-decoration:none}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{margin:0;flex:0 0 78%;scroll-snap-align:start}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.gal figcaption{display:grid;gap:1px;padding-top:6px}
+.gal figcaption b{font-size:14px;font-weight:600}
+.gal figcaption a{font-size:11px;color:var(--mute);text-decoration:none}
+@media (min-width:700px){.gal figure{flex-basis:32%}}
 ul.ev{margin:10px 0 0;padding-left:18px;font-size:15px;display:grid;gap:6px}
 .wcmp{display:grid;gap:10px;margin-top:14px}
 .wbox{border:1px solid var(--line);padding:14px;display:grid;gap:6px}
@@ -186,7 +205,7 @@ footer{padding:28px 0 36px}
  <div class="wrap">
   <div class="ghost" aria-hidden="true">Pick</div>
   <h1>Six places.<br>Two weekends.<br>One vote.</h1>
-  <p class="sub">11 guys, 4 nights, adventure over clubbing. Every option comes in under <b style="color:#fff">$1,500 all-in</b>, flights included, at the Budget tier.</p>
+  <p class="sub">Every option comes in under <b style="color:#fff">$1,500 all-in</b>, flights included, at the Budget tier.</p>
   <div class="dots" id="dots" aria-hidden="true"></div>
   <div class="wins">
    <div class="win"><b>Jun 17–21</b><span>Thu night → Mon night · Juneteenth weekend (observed Fri), Father’s Day Sun</span></div>
@@ -376,6 +395,9 @@ const P = [
 ];
 const sum = a => a.reduce((x,y)=>x+y,0);
 P.forEach(p => { p.bt = sum(p.b); p.mt = sum(p.m); });
+/* photos (Wikimedia Commons) and read-more links, keyed by place id; adv links follow each place's adv order */
+const MEDIA = {"guatemala":{"gal":[["img/guatemala-0.jpg","Lake Atitlán","https://commons.wikimedia.org/wiki/File:Atitlan_Lake_and_Volcanoes_(3746396035).jpg","Francisco Anzola, CC BY 2.0"],["img/guatemala-1.jpg","Pacaya lava at night","https://commons.wikimedia.org/wiki/File:Pacaya-10.JPG","Wikimedia Commons, CC BY-SA 2.5"],["img/guatemala-2.jpg","Lakeside on Atitlán","https://commons.wikimedia.org/wiki/File:La_Casa_del_Mundo.jpg","FerociousFlaherty, CC BY-SA 4.0"],["img/guatemala-3.jpg","Fuego from Antigua","https://commons.wikimedia.org/wiki/File:In_Antigua_Guatemala-Volcan_de_Fuego_(6849909334).jpg","Murray Foubister, CC BY-SA 2.0"]],"adv_links":[[["Hike guide","https://livinginguatemala.com/volcanoes/acatenango-overnight-hike-guatemala-2026/"],["Book a tour","https://www.wetravel.com/trips/acatenango-overnight-volcano-tour-old-town-outfitters-34703321"]],[["Reserve","https://livinginguatemala.com/activities/reserva-natural-atitlan/"]],[["San Marcos","https://en.wikipedia.org/wiki/San_Marcos_La_Laguna"]],[["The lake","https://en.wikipedia.org/wiki/Lake_Atitl%C3%A1n"]],[["ATV tours","https://livinginguatemala.com/activities/atv-tours-antigua-guatemala/"]],[["Tour","https://aaa.com/tripcanvas/thing-to-do/pacaya-volcano-morning-tour-from-antigua-55287P1"],["The volcano","https://en.wikipedia.org/wiki/Pacaya"]],[]],"more":[["Antigua","https://en.wikipedia.org/wiki/Antigua_Guatemala"],["Lake Atitlán","https://en.wikipedia.org/wiki/Lake_Atitl%C3%A1n"],["Acatenango","https://en.wikipedia.org/wiki/Acatenango"]]},"costa-rica":{"gal":[["img/costa-rica-0.jpg","Rincón de la Vieja","https://commons.wikimedia.org/wiki/File:Guanacaste_National_Park.jpg","cyph3r [2], CC BY-SA 2.0"],["img/costa-rica-1.jpg","Hot springs trail, Rincón de la Vieja","https://commons.wikimedia.org/wiki/File:Precaucion_(Rinc%C3%B3n_de_la_Vieja).jpg","Hans Hillewaert, CC BY-SA 3.0"],["img/costa-rica-2.jpg","Llanos de Cortés waterfall","https://commons.wikimedia.org/wiki/File:Cascada_Llanos_de_Cort%C3%A9s_3,_Bagaces,_Guanacaste_-_panoramio.jpg","hospedaje dodero, CC BY-SA 3.0"],["img/costa-rica-3.jpg","Tamarindo beach","https://commons.wikimedia.org/wiki/File:Vacaciones_Tamarindo_kids_CRC_35_scenic.JPG","Mariordo Mario Roberto Duran Ortiz, CC BY-SA 3.0"]],"adv_links":[[["Adventure pass","https://www.guachipelin.com/tours/one-day-adventure-pass"]],[["Catamaran","https://www.expedia.com/things-to-do/costa-rica-catamaran-snorkel.a49652955.activity-details"]],[["Charter","https://fishingbooker.com/charters/view/38041"]],[["Rafting","https://www.aaa.com/tripcanvas/thing-to-do/white-water-rafting%3A-class-iii-and-iv-on-the-tenorio-river-322507P1"]],[["ATV tour","https://www.aaa.com/tripcanvas/thing-to-do/atv-or-buggy-guided-tour-from-tamarindo-or-conchal-144991P25"]],[["Diamante","https://amstardmc.com/en/excursions/diamante-adventure-pass"]],[["Surf lesson","https://www.aaa.com/tripcanvas/thing-to-do/2-hour-private-or-group-surf-lesson-in-tamarindo-460659P1"]]],"more":[["Rincón de la Vieja","https://en.wikipedia.org/wiki/Rinc%C3%B3n_de_la_Vieja_Volcano_National_Park"],["Playas del Coco","https://en.wikipedia.org/wiki/Playas_del_Coco"],["Visit Costa Rica","https://www.visitcostarica.com/en"]]},"puerto-rico":{"gal":[["img/puerto-rico-0.jpg","El Morro, Old San Juan","https://commons.wikimedia.org/wiki/File:Castillo_San_Felipe_del_Morro_aerial,_May_2024_-_01.jpg","Nils Huenerfuerst, CC BY 4.0"],["img/puerto-rico-1.jpg","Flamenco Beach, Culebra","https://commons.wikimedia.org/wiki/File:Playa_Flamenco_(15584144756).jpg","Marco Zanferrari from Doha, Qatar, CC BY-SA 2.0"],["img/puerto-rico-2.jpg","Culebra reef","https://commons.wikimedia.org/wiki/File:Underwater_corals_on_the_Island_of_Culebra.jpg","Thomas Shahan, CC BY 2.0"],["img/puerto-rico-3.jpg","Old San Juan","https://commons.wikimedia.org/wiki/File:Polo_Norte_viejo_san_juan_puerto_rico_2021-08-08_08-43-13_1.jpg","G. Edward Johnson, CC BY 4.0"]],"adv_links":[[["Catamaran","https://www.expedia.com/things-to-do/all-inclusive-icacos-power-catamaran-snorkel-and-beach-tour.a47432334.activity-details"]],[["Kayak tour","https://aaa.com/tripcanvas/thing-to-do/laguna-grande-night-kayaking-bio-bay-115023P10"]],[["The Monster","https://www.toroverdepr.com/tour/the-monster"]],[["Culebra trip","https://www.aaa.com/tripcanvas/thing-to-do/culebra-snorkeling-tour-by-catamaran-from-fajardo-6013FAJ"]],[["Charters","https://fishingbooker.com/technique/big_game_fishing/pr/San-Juan"]],[["El Yunque","https://www.fs.usda.gov/r08/elyunque"]],[["Jet skis","https://aaa.com/tripcanvas/thing-to-do/jet-ski-rentals-isla-verde-beach-5517826P1"]]],"more":[["Culebra","https://en.wikipedia.org/wiki/Culebra,_Puerto_Rico"],["El Yunque","https://en.wikipedia.org/wiki/El_Yunque_National_Forest"],["Old San Juan","https://en.wikipedia.org/wiki/Old_San_Juan"]]},"montreal":{"gal":[["img/montreal-0.jpg","Mont-Tremblant","https://commons.wikimedia.org/wiki/File:Mont-Tremblant,_Quebec_in_2026_3.jpg","Hayden Soloviev, CC BY 4.0"],["img/montreal-1.jpg","Lachine Rapids","https://commons.wikimedia.org/wiki/File:Rapides_de_Lachine_2.jpg","TCY, CC BY-SA 3.0"],["img/montreal-2.jpg","Notre-Dame Basilica","https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_Notre-Dame,_Montreal,_Canad%C3%A1,_2017-08-11,_DD_26-28_HDR.jpg","Diego Delso, CC BY-SA 4.0"],["img/montreal-3.jpg","Old Montreal","https://commons.wikimedia.org/wiki/File:Rue_Saint_Amable_-_Montr%C3%A9al_-_2019.jpg","Sikander Iqbal, CC BY-SA 4.0"]],"adv_links":[[["Jet boat","https://www.mtl.org/en/what-to-do/sport-activities/saute-moutons-jet-boating"]],[["Ziptrek","https://tremblant.ca/things-to-do/activities/ziptrek-ecotours"]],[["Luge","https://www.tremblant.ca/things-to-do/activities-products/luge"]],[["River surfing","https://www.mtl.org/en/experience/surf-montreal-how-to-catch-wave"]],[["Boat tour","https://www.aaa.com/tripcanvas/thing-to-do/private-electric-pontoon-cruise-old-port-of-montreal-28770P12"]],[["BIXI","https://bixi.com/en"]],[["Rafting guide","https://familydestinationsguide.com/montreal-rafting/"]],[["Via ferrata","https://www.sepaq.com/en/destinations/national-parks/mont-tremblant/activities/via-ferrata"]]],"more":[["Tourisme Montréal","https://www.mtl.org/en"],["Tremblant","https://www.tremblant.ca/"]]},"vegas":{"gal":[["img/vegas-0.jpg","Red Rock Canyon","https://commons.wikimedia.org/wiki/File:Calico_basin_red_rock_cumulus_mediocris.jpg","Fred Morledge, CC BY-SA 2.5"],["img/vegas-1.jpg","Hoover Dam and Lake Mead","https://commons.wikimedia.org/wiki/File:Water_intake_towers_at_Hoover_Dam.jpg","APK, CC BY-SA 4.0"],["img/vegas-2.jpg","Hiking Red Rock","https://commons.wikimedia.org/wiki/File:A_hiker_at_Red_Rock_Canyon.jpg","MJPlante1, CC BY-SA 4.0"],["img/vegas-3.jpg","The Strip at night","https://commons.wikimedia.org/wiki/File:Las_Vegas_89.jpg","Lasvegaslover, CC BY 3.0"]],"adv_links":[[["Tour","https://aaa.com/tripcanvas/thing-to-do/emerald-cave-kayak-tour-26719P8"],["River map","https://www.nps.gov/lake/planyourvisit/upload/Black-Canyon.pdf"]],[["ATV tour","https://www.travelocity.com/things-to-do/nellis-dunes-atv-tour-from-las-vegas.a2136986.activity-details"]],[["Rentals","https://boatinglakemead.com/rental-reservation/lake-mead-boats-rental-rates/"]],[["Range","https://www.battlefieldvegas.com/weapons/machine-gun"]],[["Ziplines","https://lasvegaswonders.com/las-vegas-zipline-prices/"]],[["Raft tour","https://www.expedia.com/things-to-do/1-5-hour-guided-raft-tour-at-the-base-of-the-hoover-dam.a1243190.activity-details"]],[["Heli tour","https://www.aaa.com/tripcanvas/thing-to-do/grand-canyon-west-helicopter-tour-from-las-vegas-with-optional-skywalk-6613P16"]],[["Topgolf","https://topgolf.com/us/las-vegas/"]]],"more":[["Lake Mead NRA","https://www.nps.gov/lake/index.htm"],["Red Rock Canyon","https://en.wikipedia.org/wiki/Red_Rock_Canyon_National_Conservation_Area"],["Visit Las Vegas","https://www.visitlasvegas.com/"]]},"florida":{"gal":[["img/florida-0.jpg","Pennekamp reef, Key Largo","https://commons.wikimedia.org/wiki/File:Fish_and_corals_in_John_Pennekamp_Marine_Park_(2351507031).jpg","Matt Kieffer from London, United Kingdom, CC BY-SA 2.0"],["img/florida-1.jpg","Christ of the Abyss","https://commons.wikimedia.org/wiki/File:Jesus_statue_-_panoramio_(1).jpg","巫迪文, CC BY 3.0"],["img/florida-2.jpg","Everglades airboat","https://commons.wikimedia.org/wiki/File:Everglades_Holiday_Park_Airboat.jpg","Garytroutt, CC BY-SA 4.0"],["img/florida-3.jpg","Seven Mile Bridge","https://commons.wikimedia.org/wiki/File:Seven_Mile_Bridge,_part_of_the_Overseas_Highway.jpg","Matrek, CC BY-SA 2.5 pl"]],"adv_links":[[["Charters","https://fishingbooker.com/technique/big-game-fishing/us/FL/islamorada"]],[["The park","https://en.wikipedia.org/wiki/John_Pennekamp_Coral_Reef_State_Park"],["The statue","https://en.wikipedia.org/wiki/Christ_of_the_Abyss"]],[["Pontoon tour","https://www.expedia.com/things-to-do/party-pontoon-boat-w-captain-private-up-to-12ppl.a48070809.activity-details"]],[["Airboat tours","https://www.evergladesholidaypark.com/about/airboat-tour-hours-and-prices"]],[],[["The wreck","https://en.wikipedia.org/wiki/USS_Spiegel_Grove"]],[]],"more":[["Key Largo guide","https://fla-keys.com/key-largo/"],["Everglades NP","https://www.nps.gov/ever/index.htm"]]}};
+P.forEach(p=>Object.assign(p, MEDIA[p.id]));
 P.sort((a,b) => a.bt - b.bt);
 
 /* hero dots */
@@ -384,6 +406,7 @@ $('dots').innerHTML = P.map(p=>`<i style="background:${p.c}"></i>`).join('');
 /* compare cards */
 $('cards').innerHTML = P.map(p => `
  <a class="card" href="#p-${p.id}" style="--c:${p.c}"><i></i><div>
+  <img class="cimg" src="${p.gal[0][0]}" alt="${p.gal[0][1]}" loading="lazy" width="900" height="506">
   <div class="row"><h3>${p.name}</h3><span class="tot">${fmt(p.bt)}<small> each</small></span></div>
   <p>${p.why}</p>
   <div class="pills"><span class="pill">${p.adv.filter(a=>a[3]==='Must-do').map(a=>a[0]).slice(0,2).join(' · ')}</span></div>
@@ -413,7 +436,9 @@ function drawPanel(){
  const p = P[cur];
  document.documentElement.style.setProperty('--ac', p.c);
  $('panel').style.setProperty('--c', p.c);
+ const ext = 'target="_blank" rel="noopener"';
  $('panel').innerHTML = `
+ <figure class="pfig"><img src="${p.gal[0][0]}" alt="${p.gal[0][1]}" width="900" height="506"><figcaption><a href="${p.gal[0][2]}" ${ext}>${p.gal[0][1]} · ${p.gal[0][3]}</a></figcaption></figure>
  <div class="phero"><div class="wrap">
   <div class="ghost" aria-hidden="true">${p.short}</div>
   <h2>${p.name}</h2>
@@ -427,8 +452,13 @@ function drawPanel(){
  </div></div>
  <div class="wrap">
   <div class="blk">
+   <h3 class="sub-h">Photos</h3>
+   <div class="gal">${p.gal.slice(1).map(g=>`<figure><img src="${g[0]}" alt="${g[1]}" loading="lazy" width="700" height="467"><figcaption><b>${g[1]}</b><a href="${g[2]}" ${ext}>${g[3]}</a></figcaption></figure>`).join('')}</div>
+   <div class="rm"><span class="lbl">Read more</span>${p.more.map(m=>`<a href="${m[1]}" ${ext}>${m[0]} ↗</a>`).join('')}</div>
+  </div>
+  <div class="blk">
    <h3 class="sub-h">Adventures</h3>
-   ${p.adv.map(a=>`<div class="adv"><div class="row"><b>${a[0]}</b><span class="osw">${a[1]}</span></div><p>${a[2]}</p><span class="v ${a[3]==='Must-do'?'must':''}">${a[3]}</span></div>`).join('')}
+   ${p.adv.map((a,i)=>`<div class="adv"><div class="row"><b>${a[0]}</b><span class="osw">${a[1]}</span></div><p>${a[2]}</p><div class="row"><span class="v ${a[3]==='Must-do'?'must':''}">${a[3]}</span>${(p.adv_links[i]||[]).length?`<span class="lk">${p.adv_links[i].map(l=>`<a href="${l[1]}" ${ext}>${l[0]} ↗</a>`).join('')}</span>`:''}</div></div>`).join('')}
    <p class="small" style="margin-top:8px">Prices per person.</p>
   </div>
   <div class="blk">
@@ -514,7 +544,7 @@ fromHash();
 addEventListener('hashchange', fromHash);
 
 /* vote */
-const VOTE_URL = '';
+const VOTE_URL = 'https://script.google.com/macros/s/AKfycbw0Nv_9mwdUXtmoYmKQq7-r6gpHA-KI2tyQhzW3XQEzvcQPff6CBYNkjQJ3Qku_ZTrw/exec';
 const O = {places:['Las Vegas','Puerto Rico','Costa Rica','Guatemala','Montreal','South Florida'],windows:['Jun 17–21','Jun 24–28'],passport:['Have one','Will get one','No passport'],budget:['Under $1,200','$1,200–1,400','$1,400–1,500','Can go over $1,500']};
 const colorOf = n => (P.find(p=>p.name===n)||{}).c || '#888';
 const V = {rank:[],windows:[],passport:'',budget:''};
