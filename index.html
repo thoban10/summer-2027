@@ -147,6 +147,10 @@ ul.ev{margin:10px 0 0;padding-left:18px;font-size:15px;display:grid;gap:6px}
 .badge.ok{background:#1f6b33}.badge.no{background:#a22c1c}
 .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.bal{border-top:1px solid var(--dk-line);padding:12px 0;display:grid;gap:4px}
+.bal b{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:18px;font-weight:600}
+.bal ol{margin:0;padding-left:22px;display:grid;gap:2px;font-size:15px}
+.bal li .dot{margin-right:6px}
 .nm{width:100%;min-height:48px;padding:0 14px;border:1px solid #d6cfcf;background:#fff;color:var(--ink);font:500 17px Inter,sans-serif;border-radius:0;-webkit-appearance:none}
 .nm:focus{border-color:var(--ac);outline:none}
 .nm.miss{border-color:#c0392b}
@@ -245,7 +249,7 @@ footer{padding:28px 0 36px}
   <div class="wrap">
    <div class="ghost" aria-hidden="true">Vote</div>
    <h2>Rank your top 3</h2>
-   <p style="margin-top:12px;font-size:15px">Add your name so we know who’s in. Only Thomas sees individual picks; the site shows totals. 1st = 3 points, 2nd = 2, 3rd = 1. Vote again anytime and it replaces your last vote.</p>
+   <p style="margin-top:12px;font-size:15px">Add your name. Everyone’s picks are public, listed under the results. 1st = 3 points, 2nd = 2, 3rd = 1. Vote again anytime and it replaces your last vote.</p>
   </div>
  </div>
  <div class="wrap" style="padding-bottom:40px">
@@ -584,14 +588,26 @@ drawVote();
 
 function drawResults(t){
  const n = Number(t.voters)||0;
- const who = Array.isArray(t.names) && t.names.length ? `<br><span>Voted: ${t.names.map(x=>String(x).replace(/[<>&"]/g,'')).join(', ')}</span>` : '';
- $('resSub').innerHTML = n ? `${n} ${n===1?'vote':'votes'} so far. <span>Points: 1st = 3, 2nd = 2, 3rd = 1.</span>${who}` : '<span>No votes yet. Be the first.</span>';
+ $('resSub').innerHTML = n ? `${n} ${n===1?'vote':'votes'} so far. <span>Points: 1st = 3, 2nd = 2, 3rd = 1.</span>` : '<span>No votes yet. Be the first.</span>';
  if (!n) { $('resBody').innerHTML = ''; return; }
  const pts = O.places.map(p=>[p, Number(t.points?.[p])||0, Number(t.firsts?.[p])||0]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
  const top = Math.max(1, ...pts.map(x=>x[1]));
  const group = (title, key) => `<div class="rg"><h3>${title}</h3>${O[key].map(o=>{ const c = Number(t[key]?.[o])||0; return `<div class="rl"><span>${o}</span><b>${c} of ${n}</b><div class="t"><i style="width:${Math.round(c/n*100)}%"></i></div></div>`; }).join('')}</div>`;
  $('resBody').innerHTML = `<div class="rg"><h3>Ranking</h3>${pts.map(([p,v,f])=>`<div class="rl"><span><span class="dot" style="background:${colorOf(p)}"></span>${p}${f?` · ${f} first-place`:''}</span><b>${v} pts</b><div class="t"><i style="width:${Math.round(v/top*100)}%;background:${colorOf(p)}"></i></div></div>`).join('')}</div>`
-  + group('Weekends that work','windows') + group('Passport','passport') + group('Max all-in','budget');
+  + group('Weekends that work','windows') + group('Passport','passport') + group('Max all-in','budget')
+  + ballots(t, n);
+}
+const esc = x => String(x).replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
+function ballots(t, n){
+ const b = (Array.isArray(t.ballots) ? t.ballots : []).slice().sort((x,y)=>String(x.name).localeCompare(String(y.name)));
+ const hidden = n - b.length;
+ if (!b.length && !hidden) return '';
+ const card = v => {
+  const rk = (Array.isArray(v.rank)?v.rank:[]).filter(p=>O.places.includes(p));
+  const meta = [(Array.isArray(v.windows)&&v.windows.length)?v.windows.join(' · '):'', v.passport, v.budget].filter(Boolean).map(esc).join(' · ');
+  return `<div class="bal"><b>${esc(v.name)}</b><ol>${rk.map(p=>`<li><span class="dot" style="background:${colorOf(p)}"></span>${esc(p)}</li>`).join('') || '<li>No ranking</li>'}</ol>${meta?`<p class="small">${meta}</p>`:''}</div>`;
+ };
+ return `<div class="rg"><h3>Everyone’s picks</h3>${b.map(card).join('')}${hidden>0?`<p class="small" style="margin-top:10px">${hidden} earlier ${hidden===1?'vote was':'votes were'} cast before names were added; ${hidden===1?'it counts':'they count'} above but ${hidden===1?'stays':'stay'} private. Re-send from the same phone with your name to show yours.</p>`:''}</div>`;
 }
 async function loadResults(){
  if (!VOTE_URL) { $('resSub').innerHTML = '<span>Group results go live once voting is connected.</span>'; return; }
